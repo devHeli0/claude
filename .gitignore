@@ -1,0 +1,15 @@
+# Ignora tudo...
+*
+# ...exceto:
+!.gitignore
+!.gitattributes
+!CLAUDE.md
+!settings.json
+!rules/
+!rules/**
+!skills/
+!skills/**
+!agents/
+!agents/**
+!commands/
+!commands/**
