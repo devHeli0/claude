@@ -21,6 +21,8 @@ If my message states different skill levels than the profile below, use the ones
 
 ## About me
 
+> **Example profile.** These are the author's own levels, kept as a sample. If you copy this skill, replace them with yours.
+
 - Software developer (TypeScript / Node.js / React). When the material shows both Python and TypeScript SDK names or examples, use the TypeScript ones.
 - My level per area (edit this list as I improve):
   - **Strong:** REST, JSON, async, git, code review
