@@ -5,6 +5,7 @@
     "claude-opus-5-5": { "effortLevel": "high" },
     "claude-sonnet-5-5": { "effortLevel": "medium" }
   },
+  "claudeMdExcludes": ["**/claude-config/**/CLAUDE.md"],
   "env": {
     "BASH_MAX_OUTPUT_LENGTH": "15000",
     "MAX_MCP_OUTPUT_TOKENS": "10000",
@@ -18,7 +19,9 @@
     ],
     "ask": [
       "Bash(git commit*)", "Bash(rtk git commit*)",
-      "Bash(git push*)", "Bash(rtk git push*)"
+      "Bash(git push*)", "Bash(rtk git push*)",
+      "Bash(git switch*)", "Bash(rtk git switch*)",
+      "Bash(git checkout*)", "Bash(rtk git checkout*)"
     ],
     "deny": [
       "Read(./.env)", "Read(./.env.*)", "Read(./**/*.pem)", "Read(./**/*.key)",
