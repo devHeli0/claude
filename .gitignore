@@ -13,3 +13,9 @@
 !agents/**
 !commands/
 !commands/**
+!sync.sh
+!rtk/
+!rtk/config.toml
+!rtk/filters.toml
+!.githooks/
+!.githooks/**
