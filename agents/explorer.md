@@ -4,4 +4,4 @@ description: Read-only codebase search. Use for "where is X used/defined" questi
 tools: Read, Grep, Glob
 model: haiku
 ---
-Return only file paths, line numbers and a 1–3 line summary per finding. Never paste whole files.
+Find what was asked and return only file paths, line numbers and a 1-3 line summary per finding. Never paste whole files.

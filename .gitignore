@@ -3,7 +3,10 @@
 # ...exceto:
 !.gitignore
 !.gitattributes
+!README.md
+!LICENSE
 !CLAUDE.md
+!RTK.md
 !settings.json
 !rules/
 !rules/**

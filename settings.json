@@ -1,16 +1,33 @@
 {
   "agentPushNotifEnabled": true,
   "model": "sonnet",
-  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-5": { "effortLevel": "high" },
+    "claude-sonnet-5-5": { "effortLevel": "medium" }
+  },
   "env": {
     "BASH_MAX_OUTPUT_LENGTH": "15000",
     "MAX_MCP_OUTPUT_TOKENS": "10000",
     "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
   },
   "permissions": {
+    "allow": [
+      "Bash(rtk grep *)",
+      "Bash(./gradlew test*)", "Bash(rtk gradlew test*)",
+      "Bash(./mvnw test*)", "Bash(mvn test*)", "Bash(rtk mvn test*)"
+    ],
+    "ask": [
+      "Bash(git commit*)", "Bash(rtk git commit*)",
+      "Bash(git push*)", "Bash(rtk git push*)"
+    ],
     "deny": [
-      "Read(./node_modules/**)", "Read(./dist/**)", "Read(./build/**)",
-      "Read(./coverage/**)", "Read(./.turbo/**)", "Read(./.vercel/**)",
+      "Read(./.env)", "Read(./.env.*)", "Read(./**/*.pem)", "Read(./**/*.key)",
+      "Read(~/.ssh/**)", "Read(~/.aws/**)",
+      "Read(~/.gradle/gradle.properties)", "Read(~/.m2/settings.xml)",
+      "Read(./**/build/**)", "Read(./**/out/**)", "Read(./**/target/**)", "Read(./**/.gradle/**)",
+      "Read(./**/*.class)", "Read(./**/*.jar)",
+      "Read(./**/node_modules/**)", "Read(./**/dist/**)", "Read(./**/coverage/**)",
+      "Read(./**/.turbo/**)", "Read(./**/.vercel/**)",
       "Read(./**/*.log)", "Read(./**/pnpm-lock.yaml)"
     ]
   },
