@@ -1,6 +1,6 @@
-# Ignora tudo...
+# Ignore everything...
 *
-# ...exceto:
+# ...except:
 !.gitignore
 !.gitattributes
 !README.md
