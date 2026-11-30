@@ -1,9 +1,12 @@
-# Ignora tudo...
+# Ignore everything...
 *
-# ...exceto:
+# ...except:
 !.gitignore
 !.gitattributes
+!README.md
+!LICENSE
 !CLAUDE.md
+!RTK.md
 !settings.json
 !rules/
 !rules/**
@@ -13,3 +16,9 @@
 !agents/**
 !commands/
 !commands/**
+!sync.sh
+!rtk/
+!rtk/config.toml
+!rtk/filters.toml
+!.githooks/
+!.githooks/**

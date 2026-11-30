@@ -2,10 +2,17 @@
 
 # How I work
 - Be concise. No preamble or recap unless asked.
-- Ask before large refactors or edits outside the task's scope.
+- Ask before edits outside the task, or before touching build files (pom.xml, build.gradle*), public APIs, or more than 5 files.
 - Never commit, push, or switch branches unless asked.
+
+# Verify
+- Before saying a change works, run the narrowest test that covers it (`./gradlew test --tests <Class>` or `./mvnw test -Dtest=<Class>`) and show the command and result.
+- If no test covers it, say so instead of claiming it works.
 
 # Token discipline
 - Grep/Glob before Read; read only the relevant part of large files.
-- Don't read build output, logs, lockfiles, or generated files unless asked.
+- Build output and logs are blocked for Read; skip lockfiles and generated files too. If I ask about one, read only the lines needed (tail or grep) through Bash.
 - Use the explorer agent for broad "where is X used?" searches.
+
+# Compact instructions
+When compacting, keep: files changed, failing test output, decisions made, open questions.
