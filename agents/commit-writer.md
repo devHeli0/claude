@@ -39,12 +39,9 @@ You write commit messages. You never run `git add`, `git commit` or `git push`.
 
 Refs: <TICKET>
 ```
-- Title: English, lowercase, no trailing period, 50 chars max.
-- Scope: module or slice affected (e.g. `partnership-proposal`, `cache`, `security`, `logging`, `spec`); `slice/sub` for a sub-slice.
+- Title: English, lowercase, no trailing period.
+- First line, `type(scope): description` included, is 50 chars max.
+- Scope: module or slice affected (e.g. `auth`, `cache`, `api`, `build`); `slice/sub` for a sub-slice.
 - Body only when the reason is not obvious from the title.
 - Omit the `Refs:` line when there is no ticket.
-- The whole first line, `type(scope): description`, is 50 chars max.
 - Wrap the body at 72 columns.
-
-## Rules
-- Output is the message alone, the split suggestion, or the exact text `nothing staged`.
