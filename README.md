@@ -11,11 +11,11 @@ My personal [Claude Code](https://claude.com/claude-code) configuration: the par
 | `settings.json` | Model, per-model effort, env limits, permission rules (ask before git commit/push, deny secrets and build output) and the rtk hook |
 | `agents/` | Subagents: `explorer` (read-only search, Haiku), `commit-writer` (commit message from the staged diff) |
 | `rules/` | Path-scoped rules (TypeScript / React) |
-| `skills/` | Skills: `dev-lite` (run with `/dev-lite`) |
+| `skills/` | Skills: `dev-lite` (run with `/dev-lite`). Flashcard skills are on the `flashcards` branch |
 | `commands/` | Reserved; new commands should be skills |
 | `rtk/` | [rtk](https://github.com/rtk-ai/rtk) config, applied to `%APPDATA%/rtk` (or `~/.config/rtk`) |
 | `sync.sh` | Applies this repo to `~/.claude` with conflict checks and backups |
-| `.githooks/` | Pre-commit check for valid JSON and secrets; post-merge runs `sync.sh apply`; pre-push refuses commits that contain local-only paths |
+| `.githooks/` | Pre-commit check for valid JSON and secrets; post-merge runs `sync.sh apply`; pre-push keeps the flashcard skills on the `flashcards` branch |
 
 ## Install
 
