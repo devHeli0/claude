@@ -1,0 +1,15 @@
+#!/bin/sh
+# Block any push whose commits contain the local-only flashcard skills.
+# They live on the local `flashcards` branch and must never reach the remote.
+LOCAL_ONLY="skills/anki-flashcards skills/ccdvf-anki-flashcards"
+zero=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue   # branch deletion
+  for p in $LOCAL_ONLY; do
+    if [ -n "$(git ls-tree -d "$local_sha" "$p")" ]; then
+      echo "pre-push: $local_ref contains $p, which is local-only. Push refused." >&2
+      exit 1
+    fi
+  done
+done
+exit 0
