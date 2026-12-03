@@ -6,7 +6,7 @@
 - Never commit, push, or switch branches unless asked.
 
 # Verify
-- Before saying a change works, run the narrowest test that covers it (`./gradlew test --tests <Class>` or `./mvnw test -Dtest=<Class>`) and show the command and result.
+- Before saying a change works, run the narrowest test that covers it and show the command and result.
 - If no test covers it, say so instead of claiming it works.
 
 # Token discipline
