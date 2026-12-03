@@ -1,0 +1,195 @@
+{
+  "info": {
+    "name": "REPLACE",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "POST /orders",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ana@example.com\",\n  \"priority\": 10,\n  \"address\": {\n    \"zip\": \"12345\"\n  },\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 1\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "orders"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /orders/:id",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/orders/:id?page=0",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "orders",
+            ":id"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            }
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "{{orderId}}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Data-driven cases: each data row changes one input of one request.",
+          "// Without a data file, requests are sent as saved.",
+          "const row = pm.iterationData.toObject();",
+          "",
+          "// \"items[0].qty\" -> [\"items\", \"0\", \"qty\"]",
+          "const keys = (path) => String(path).replace(/\\[(\\d+)\\]/g, \".$1\").split(\".\").filter(Boolean);",
+          "",
+          "function changeBody(body, path, value, drop) {",
+          "  const all = keys(path);",
+          "  const last = all.pop();",
+          "  let target = body;",
+          "  all.forEach((k) => {",
+          "    if (target[k] === undefined || target[k] === null) {",
+          "      if (drop) throw new Error(\"No such field to remove: \" + path);",
+          "      target[k] = {};",
+          "    }",
+          "    target = target[k];",
+          "  });",
+          "  if (!drop) target[last] = value;",
+          "  else if (!(last in target)) throw new Error(\"No such field to remove: \" + path);",
+          "  else if (Array.isArray(target)) target.splice(Number(last), 1);",
+          "  else delete target[last];",
+          "}",
+          "",
+          "function change(c) {",
+          "  const op = c.op || \"set\";",
+          "  const value = op === \"repeat\" ? String(c.value).repeat(c.times) : c.value;",
+          "  const drop = op === \"remove\";",
+          "  if (c.in === \"body\") {",
+          "    let raw;",
+          "    if (op === \"raw\") {",
+          "      raw = String(value);",
+          "    } else {",
+          "      let body = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+          "      if (op === \"replace\") body = value;",
+          "      else changeBody(body, c.field, value, drop);",
+          "      raw = JSON.stringify(body);",
+          "    }",
+          "    pm.request.body.update({ mode: \"raw\", raw: raw, options: { raw: { language: \"json\" } } });",
+          "  } else if (c.in === \"query\") {",
+          "    pm.request.url.query.remove(c.field);",
+          "    if (!drop) pm.request.url.query.add({ key: c.field, value: encodeURIComponent(value) });",
+          "  } else if (c.in === \"header\") {",
+          "    pm.request.headers.remove(c.field);",
+          "    if (!drop) pm.request.headers.add({ key: c.field, value: String(value) });",
+          "  } else if (c.in === \"path\") {",
+          "    pm.request.url.variables.upsert({ key: c.field, value: encodeURIComponent(value) });",
+          "  } else {",
+          "    throw new Error(\"Unknown 'in' in case: \" + row.case);",
+          "  }",
+          "}",
+          "",
+          "if (row.request && row.request !== pm.info.requestName) {",
+          "  pm.execution.skipRequest();",
+          "} else if (row.request) {",
+          "  try {",
+          "    if (row.in) change(row);",
+          "    (row.also || []).forEach(change);",
+          "    pm.variables.unset(\"caseError\");",
+          "  } catch (e) {",
+          "    pm.variables.set(\"caseError\", e.message);",
+          "  }",
+          "}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const row = pm.iterationData.toObject();",
+          "",
+          "if (!row.request) {",
+          "  pm.test(\"sent as saved: 2xx\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
+          "} else if (row.request === pm.info.requestName) {",
+          "  pm.test(`${row.request} | ${row.case} -> ${row.status}`, () => {",
+          "    const problem = pm.variables.get(\"caseError\");",
+          "    if (problem) throw new Error(\"The case itself is broken: \" + problem);",
+          "    pm.expect(pm.response.code).to.be.oneOf([].concat(row.status));",
+          "  });",
+          "  if (row.contains) {",
+          "    pm.test(`${row.request} | ${row.case}: contains \"${row.contains}\"`, () => {",
+          "      pm.expect(pm.response.text()).to.include(row.contains);",
+          "    });",
+          "  }",
+          "  if (row.save && pm.response.code < 300) {",
+          "    const body = pm.response.json();",
+          "    Object.entries(row.save).forEach(([name, path]) => {",
+          "      const value = path.split(\".\").reduce((o, k) => (o === undefined || o === null ? o : o[k]), body);",
+          "      pm.test(`${row.request} | ${row.case}: saves ${name}`, () => pm.expect(value).to.not.equal(undefined));",
+          "      pm.collectionVariables.set(name, value);",
+          "    });",
+          "  }",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": "1"
+    }
+  ]
+}
