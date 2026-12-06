@@ -26,7 +26,7 @@ BACKUPS="$CLAUDE_DIR/.sync-backups"
 LOCK="$CLAUDE_DIR/.sync-lock"
 KEEP_BACKUPS=10
 
-CLAUDE_ITEMS=(CLAUDE.md settings.json rules skills agents commands)
+CLAUDE_ITEMS=(CLAUDE.md settings.json rules skills agents)
 RTK_ITEMS=(config.toml filters.toml)
 
 CMD=apply; DRY=0; FORCE=0; PRUNE=0; QUIET=0; ARGS=()

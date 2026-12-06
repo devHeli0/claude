@@ -12,7 +12,6 @@ My personal [Claude Code](https://claude.com/claude-code) configuration: the par
 | `agents/` | Subagents: `explorer` (read-only search, Haiku), `commit-writer` (commit message from the staged diff), `pr-writer` (PR description in pt-BR from the branch, Haiku) |
 | `rules/` | Path-scoped rules (Java / Spring Boot, TypeScript / React) |
 | `skills/` | Skills: `dev-lite` (run with `/dev-lite`), `postman` (Postman collection and data-driven cases for a Java API, run with `/postman <controller or route>`), `trace` (map a Java symbol across repos, run with `/trace <symbol>`) |
-| `commands/` | Reserved; new commands should be skills |
 | `rtk/` | [rtk](https://github.com/rtk-ai/rtk) config, applied to `%APPDATA%/rtk` (or `~/.config/rtk`) |
 | `sync.sh` | Applies this repo to `~/.claude` with conflict checks and backups |
 | `.githooks/` | Pre-commit check for valid JSON and secrets; post-merge runs `sync.sh apply` |

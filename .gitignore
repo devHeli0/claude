@@ -14,8 +14,6 @@
 !skills/**
 !agents/
 !agents/**
-!commands/
-!commands/**
 !sync.sh
 !rtk/
 !rtk/config.toml
