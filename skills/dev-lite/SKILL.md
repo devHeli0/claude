@@ -24,13 +24,14 @@ For every code change, go through these steps in order.
 - **Small steps.** Make the smallest change that solves the problem, one unit at a time, checking each before the next.
 - **Boundaries.** Parse outside data once, where it enters; trust it inside. Keep business logic pure. Never silence the compiler.
 - **Idempotent writes.** Scripts, migrations and jobs end in the same state if rerun or resumed after a crash.
+- **Observable.** New boundaries and failure branches get a log line that follows logging.md, so the change can be traced in production.
 
 ## 3. Tidy
 
 - **Pin, then refactor.** Pin behavior with tests, change structure, prove behavior is unchanged.
 - **Simplify.** Split functions that are hard to read or test. Delete dead code.
 - **One source of truth.** Define each rule or constant once. For similar code, wait for the third copy, and keep the copies if sharing reads worse.
-- **Clean up.** Remove only what you created and nothing uses. Ask before touching uncommitted work.
+- **Clean up.** Remove only what you created and nothing uses, including temporary debug logs and prints. Ask before touching uncommitted work.
 
 ## 4. Hand off
 
