@@ -20,3 +20,5 @@
 !rtk/filters.toml
 !.githooks/
 !.githooks/**
+!.github/
+!.github/**

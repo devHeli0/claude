@@ -1,0 +1,47 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: JSON is valid
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            python3 -c 'import json,sys; json.load(open(sys.argv[1], encoding="utf-8"))' "$f" || { echo "invalid JSON: $f"; fail=1; }
+          done < <(git ls-files '*.json')
+          exit $fail
+
+      - name: No secrets
+        run: |
+          if git grep -nE 'sk-ant-[A-Za-z0-9_-]{10,}|gh[pousr]_[A-Za-z0-9]{20,}|glpat-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY' -- . ':!.github'; then
+            echo "Possible secret found"; exit 1
+          fi
+
+      - name: Frontmatter
+        run: |
+          fail=0
+          has() { awk 'NR==1&&/^---$/{f=1;next} f&&/^---$/{exit} f' "$1" | grep -qE "^$2:"; }
+          for f in rules/*.md; do
+            [ "$(head -n1 "$f")" = "---" ] && has "$f" paths || { echo "$f: needs frontmatter with paths"; fail=1; }
+          done
+          for f in skills/*/SKILL.md agents/*.md; do
+            [ "$(head -n1 "$f")" = "---" ] || { echo "$f: needs frontmatter"; fail=1; continue; }
+            for k in name description; do
+              has "$f" "$k" || { echo "$f: missing $k"; fail=1; }
+            done
+          done
+          exit $fail
+
+      - name: Shellcheck
+        run: shellcheck sync.sh skills/*/*.sh .githooks/*
