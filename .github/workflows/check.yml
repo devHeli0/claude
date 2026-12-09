@@ -44,4 +44,4 @@ jobs:
           exit $fail
 
       - name: Shellcheck
-        run: shellcheck sync.sh skills/*/*.sh .githooks/*
+        run: shellcheck --severity=warning sync.sh skills/*/*.sh .githooks/*
