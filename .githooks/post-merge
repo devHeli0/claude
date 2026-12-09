@@ -1,5 +1,25 @@
 #!/usr/bin/env bash
 # After git pull: apply the mirror to ~/.claude. Stops on conflicts, never forces.
+# Skips the apply when the pull changed what can run code or grant tools
+# (settings.json, hooks, or allowed-tools/tools lines), so you review it first.
 cd "$(git rev-parse --show-toplevel)" || exit 0
+
+if ! git rev-parse -q --verify ORIG_HEAD >/dev/null; then
+  echo "post-merge: no ORIG_HEAD, not applying. Review, then run ./sync.sh apply" >&2
+  exit 0
+fi
+
+risky="$(git diff --name-only ORIG_HEAD HEAD -- settings.json .githooks)"
+if git diff ORIG_HEAD HEAD -- skills agents | grep -qE '^[+-](allowed-tools|tools):'; then
+  risky="$risky${risky:+ }tool grants in skills/agents"
+fi
+
+if [ -n "$risky" ]; then
+  echo "post-merge: this pull changed $risky; not applying." >&2
+  echo "            Review: git diff ORIG_HEAD HEAD -- settings.json .githooks skills agents" >&2
+  echo "            Then:   ./sync.sh apply" >&2
+  exit 0
+fi
+
 bash ./sync.sh apply || echo "post-merge: sync did not complete, run ./sync.sh status" >&2
 exit 0
