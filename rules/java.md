@@ -19,7 +19,7 @@ paths: ["**/*.java"]
 
 - Never swallow exceptions; wrap with the cause. Catch the narrowest type.
 - try-with-resources for anything closeable.
-- Parameterized SLF4J logging. Log or rethrow, not both. Never log secrets or personal data.
+- Parameterized SLF4J logging, with the exception as the last argument. MDC isn't inherited by new virtual threads; pass it explicitly. See logging.md.
 
 ## Concurrency
 

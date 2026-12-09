@@ -97,7 +97,7 @@ render() {
 
 # Filters: label= repo= kind= path= ; the last one is a regex.
 filter() {
-  local label= repo= kind= path= a
+  local label='' repo='' kind='' path='' a
   for a in "$@"; do
     case $a in
       label=*) label=${a#*=} ;; repo=*) repo=${a#*=} ;; kind=*) kind=${a#*=} ;; path=*) path=${a#*=} ;;
