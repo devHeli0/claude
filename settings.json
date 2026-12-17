@@ -2,15 +2,17 @@
   "agentPushNotifEnabled": true,
   "model": "sonnet",
   "modelSettings": {
-    "claude-opus-5-5": { "effortLevel": "high" },
-    "claude-sonnet-5-5": { "effortLevel": "medium" }
+    "claude-opus-5-5": { "effortLevel": "high", "autoCompactWindow": 200000 },
+    "claude-sonnet-5-5": { "effortLevel": "medium", "autoCompactWindow": 200000 }
   },
+  "subagentPromptCacheTtl": "5m",
   "attribution": { "commit": "", "pr": "" },
   "claudeMdExcludes": ["**/claude-config/**/CLAUDE.md"],
   "env": {
     "BASH_MAX_OUTPUT_LENGTH": "15000",
     "MAX_MCP_OUTPUT_TOKENS": "10000",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
+    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku",
+    "CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1"
   },
   "permissions": {
     "allow": [
