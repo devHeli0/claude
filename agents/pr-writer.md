@@ -36,7 +36,7 @@ API, database, config, permissions, deploy order, rollback.
 ```
 - pt-BR with correct accents. Keep code, names, commands and usual technical terms as they are.
 - 200 words max. Short sentences, no filler, no emojis, no AI attribution.
-- Only what commits, code or the caller say. Reason not found: `Não informado nos commits`. Tests: never say they passed unless the caller gave you the result; otherwise `Não informado`.
+- Only what commits, code or the caller say. Keep the caller's hedges ("provavelmente", "não verificado") as they are. Reason not found: `Não informado nos commits`. Tests: never say they passed unless the caller gave you the result; otherwise `Não informado`.
 - Leave out **Riscos e impacto** when there is none.
 - No secrets, personal data, or internal addresses.
 - On an update, keep what people wrote in the current body (checked boxes, notes, links, images) and change only what the new commits affect.
