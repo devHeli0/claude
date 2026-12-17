@@ -11,8 +11,7 @@
   "env": {
     "BASH_MAX_OUTPUT_LENGTH": "15000",
     "MAX_MCP_OUTPUT_TOKENS": "10000",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku",
-    "CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1"
+    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
   },
   "permissions": {
     "allow": [
